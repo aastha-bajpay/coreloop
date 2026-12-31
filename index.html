@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="description" content="A tiny physics-powered CI/CD celebration. Drop PRs, make music, ship to 2027." />
+    <title>CI/CD Drop — ship it to 2027</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="CI/CD Drop home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>CI/CD <strong>Drop</strong></span>
+        </a>
+        <div class="stats" aria-live="polite">
+          <div class="stat timer-stat"><span class="stat-label">TIME LEFT</span><strong id="timer">60</strong><span class="stat-unit">sec</span></div>
+          <div class="stat deploy-stat"><span class="stat-label">DEPLOYED TO 2027</span><strong id="deploy-count">0</strong><span class="stat-unit">/ 10</span></div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="mute-button" type="button" aria-pressed="false" aria-label="Mute sound"><span aria-hidden="true">♫</span><span class="button-copy">Sound on</span></button>
+          <button class="icon-button" id="reset-button" type="button"><span aria-hidden="true">↻</span><span class="button-copy">Reset</span></button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">THE LAST DEPLOY OF 2026</p>
+          <h1>Ship it to <span>2027.</span></h1>
+          <p class="intro-copy">Drop PRs. Build a beat. Get them into production.</p>
+        </div>
+        <div class="goal-sticker"><span aria-hidden="true">🚀</span> 10 PRs = production</div>
+      </section>
+
+      <section class="game-layout" aria-label="CI/CD Drop game">
+        <div class="board-wrap">
+          <div class="board-label"><span class="live-dot"></span> YOUR PIPELINE <span class="board-hint">drag stickers in · bounce your way to prod</span></div>
+          <div class="canvas-frame">
+            <canvas id="game-canvas" aria-label="Game board. Select a sticker, then tap or drag it into the pipeline."></canvas>
+            <div class="chute-label">NEW PR <span aria-hidden="true">↓</span></div>
+            <div class="prod-label"><span aria-hidden="true">✦</span> PROD 2027 <span aria-hidden="true">✦</span></div>
+            <div class="end-card" id="end-card" hidden>
+              <div class="confetti-mark" aria-hidden="true">✦</div>
+              <p class="eyebrow">PIPELINE COMPLETE</p>
+              <h2 id="badge-title">Ship happens!</h2>
+              <p class="badge-score" id="badge-score"></p>
+              <p class="badge-copy">A tiny New Year deploy from CI/CD Drop</p>
+              <button class="primary-button" id="copy-button" type="button">Copy score <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </div>
+        <aside class="sticker-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR TOOLKIT</p><h2>Drop a sticker</h2></div><span class="sticker-count">01—08</span></div>
+          <div class="sticker-list" id="sticker-list" aria-label="Pipeline stickers"></div>
+          <p class="tool-hint"><span aria-hidden="true">↖</span> Pick one, then tap or drag it onto the board.</p>
+        </aside>
+      </section>
+      <footer class="footer"><span>MADE FOR THE SHIP OF IT</span><span>NO BUILD FAILS IN 2027 ✳</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
