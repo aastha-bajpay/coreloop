@@ -17,6 +17,7 @@
         <div class="stats" aria-live="polite">
           <div class="stat timer-stat"><span class="stat-label">TIME LEFT</span><strong id="timer">60</strong><span class="stat-unit">sec</span></div>
           <div class="stat deploy-stat"><span class="stat-label">DEPLOYED TO 2027</span><strong id="deploy-count">0</strong><span class="stat-unit">/ 10</span></div>
+          <div class="stat best-stat"><span class="stat-label">PERSONAL BEST</span><strong id="best-count">0</strong></div>
         </div>
         <div class="header-actions">
           <button class="icon-button" id="mute-button" type="button" aria-pressed="false" aria-label="Mute sound"><span aria-hidden="true">♫</span><span class="button-copy">Sound on</span></button>
@@ -35,27 +36,55 @@
 
       <section class="game-layout" aria-label="CI/CD Drop game">
         <div class="board-wrap">
-          <div class="board-label"><span class="live-dot"></span> YOUR PIPELINE <span class="board-hint">drag stickers in · bounce your way to prod</span></div>
+          <div class="board-label"><span class="live-dot"></span> YOUR PIPELINE <span class="board-hint">drag stickers in · bounce your way to prod</span>
+            <label class="challenge-select-label" for="challenge-select">RUN
+              <select id="challenge-select" aria-label="Choose a pipeline challenge"></select>
+            </label>
+          </div>
           <div class="canvas-frame">
             <canvas id="game-canvas" aria-label="Game board. Select a sticker, then tap or drag it into the pipeline."></canvas>
             <div class="chute-label">NEW PR <span aria-hidden="true">↓</span></div>
             <div class="prod-label"><span aria-hidden="true">✦</span> PROD 2027 <span aria-hidden="true">✦</span></div>
+            <div class="tutorial-overlay" id="tutorial" role="dialog" aria-labelledby="tutorial-title">
+              <section class="tutorial-card" aria-labelledby="tutorial-title">
+                <p class="eyebrow">WELCOME TO THE PIPELINE</p>
+                <h2 id="tutorial-title">Make a little ship happen.</h2>
+                <p class="tutorial-intro">Guide PR marbles into production before the 60-second clock runs out.</p>
+                <ol class="tutorial-steps">
+                  <li><span>01</span><div><strong>Pick a sticker</strong><small>Checks chime; blockers buzz.</small></div></li>
+                  <li><span>02</span><div><strong>Place or move it</strong><small>Tap the board or drag a sticker onto it.</small></div></li>
+                  <li><span>03</span><div><strong>Ship ten PRs</strong><small>Steer the marbles into PROD 2027.</small></div></li>
+                </ol>
+                <button class="primary-button" id="start-button" type="button">Start the run <span aria-hidden="true">↗</span></button>
+                <p class="tutorial-footnote" id="challenge-description">Choose a challenge after starting.</p>
+              </section>
+            </div>
             <div class="end-card" id="end-card" hidden>
               <div class="confetti-mark" aria-hidden="true">✦</div>
               <p class="eyebrow">PIPELINE COMPLETE</p>
               <h2 id="badge-title">Ship happens!</h2>
+              <p class="badge-challenge" id="badge-challenge"></p>
               <p class="badge-score" id="badge-score"></p>
-              <p class="badge-copy">A tiny New Year deploy from CI/CD Drop</p>
-              <button class="primary-button" id="copy-button" type="button">Copy score <span aria-hidden="true">↗</span></button>
+              <p class="badge-copy" id="badge-best"></p>
+              <div class="badge-actions">
+                <button class="primary-button" id="copy-button" type="button">Copy score <span aria-hidden="true">↗</span></button>
+                <button class="icon-button" id="copy-replay-button" type="button">Copy replay link</button>
+                <button class="icon-button" id="replay-button" type="button">Watch replay</button>
+              </div>
             </div>
           </div>
         </div>
         <aside class="sticker-panel">
           <div class="panel-heading"><div><p class="eyebrow">YOUR TOOLKIT</p><h2>Drop a sticker</h2></div><span class="sticker-count">01—08</span></div>
           <div class="sticker-list" id="sticker-list" aria-label="Pipeline stickers"></div>
+          <article class="sticker-detail" id="sticker-detail" aria-live="polite">
+            <span class="sticker-detail-icon" id="sticker-detail-icon" aria-hidden="true">✦</span>
+            <div><strong id="sticker-detail-title">Lint Check</strong><p id="sticker-detail-copy"></p></div>
+          </article>
           <p class="tool-hint"><span aria-hidden="true">↖</span> Pick one, then tap or drag it onto the board.</p>
         </aside>
       </section>
+      <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
       <footer class="footer"><span>MADE FOR THE SHIP OF IT</span><span>NO BUILD FAILS IN 2027 ✳</span></footer>
     </main>
     <script type="module" src="/src/main.js"></script>
